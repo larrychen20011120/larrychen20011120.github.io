@@ -10,9 +10,11 @@
 | --- | --- | --- |
 | `index.html` | 網站上看到的主要內容 | 是 |
 | `script.js` | 首頁動態研究關鍵字、選單、主題切換 | 只有更新動態關鍵字時 |
-| `latex/resume.tex` | PDF 履歷的原始檔 | 履歷內容也要同步時 |
-| `static/resume.pdf` | 網站 Résumé 按鈕下載的 PDF | 由建置腳本產生 |
-| `build-resume.sh` | 將 LaTeX 履歷輸出至 `static/resume.pdf` | 通常不用修改 |
+| `latex/resume.tex` | 英文 PDF 履歷的原始檔 | 英文履歷內容要同步時 |
+| `latex/resume-zh.tex` | 繁體中文 PDF 履歷的原始檔 | 中文履歷內容要同步時 |
+| `static/resume.pdf` | 英文 PDF 履歷 | 由建置腳本產生 |
+| `static/resume-zh.pdf` | 繁體中文 PDF 履歷 | 由建置腳本產生 |
+| `build-resume.sh` | 一次產生中、英文 PDF 履歷 | 通常不用修改 |
 | `styles.css` | 網站外觀與響應式排版 | 純內容更新不要修改 |
 | `static/` | PDF、favicon 等靜態檔案 | 替換附件時 |
 
@@ -361,12 +363,12 @@ PNG 或其他檔名，必須同步修改 `index.html` 中 `.profile-photo` 的 `
 
 更新流程：
 
-1. 編輯 `latex/resume.tex`。
+1. 編輯英文版 `latex/resume.tex` 或中文版 `latex/resume-zh.tex`。
 2. 在專案根目錄執行 `./build-resume.sh`。
-3. 確認終端顯示 `Generated .../static/resume.pdf`。
-4. 從網站的 Résumé 按鈕開啟 PDF，確認內容與連結。
+3. 腳本只會重新產生原始檔有更新的版本；如需強制重建兩份履歷，執行 `./build-resume.sh --force`。
+4. 開啟兩份 PDF，確認內容與連結。
 
-建置需要系統已安裝 `latexmk` 與 LaTeX 套件。如果無法建置，也可以用新的 PDF 直接替換 `static/resume.pdf`，但檔名必須保持相同。
+建置需要系統已安裝 `latexmk`、XeLaTeX 與相關 LaTeX 套件。如果無法建置，也可以直接替換 `static/resume.pdf` 或 `static/resume-zh.pdf`，但檔名必須保持相同。
 
 ## HTML 內容注意事項
 

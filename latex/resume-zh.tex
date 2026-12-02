@@ -1,0 +1,263 @@
+% 一頁式繁體中文履歷
+% 請使用 XeLaTeX 編譯，以正確處理中文字型。
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{TeX Gyre Termes}{
+  \setmainfont{TeX Gyre Termes}
+}{
+  \setmainfont{Noto Serif}
+}
+\IfFileExists{/usr/share/fonts/truetype/arphic/ukai.ttc}{
+  % AR PL UKai 的 TTC 中，索引 2 是臺灣繁體中文字形。
+  \setCJKmainfont{ukai.ttc}[
+    Path=/usr/share/fonts/truetype/arphic/,
+    FontIndex=2,
+    AutoFakeBold=1.5
+  ]
+}{
+  \IfFontExistsTF{AR PL UKai TW}{
+    \setCJKmainfont{AR PL UKai TW}[AutoFakeBold=1.5]
+  }{
+    \setCJKmainfont{Noto Serif CJK TC}
+  }
+}
+\usepackage{fontawesome5}
+\usepackage{ragged2e}
+\usepackage[a4paper,left=0.45in,right=0.45in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\linespread{1.03}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+% 配色與英文履歷一致，列印時仍維持清楚對比。
+\definecolor{titletext}{HTML}{000000}
+\definecolor{bodytext}{HTML}{3F4754}
+\definecolor{secondary}{HTML}{596273}
+\definecolor{metared}{HTML}{C92D2D}
+\definecolor{linkblue}{HTML}{1769AA}
+\definecolor{rulegray}{HTML}{CFD4DC}
+\color{bodytext}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdfborder={0 0 0},
+  pdftitle={Kuan-Ting Larry Chen 中文履歷},
+  pdfauthor={Kuan-Ting Chen}
+}
+\urlstyle{same}
+
+\titleformat{\section}
+  {\color{black}\bfseries\Large}
+  {}{0pt}{}
+  [\vspace{-0.5pt}{\color{black}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{5pt}{4pt}
+
+\newcommand{\resumeMeta}[1]{\textcolor{metared}{\footnotesize #1}}
+\newcommand{\resumeLink}[2]{\href{#1}{\textcolor{linkblue}{#2}}}
+\newcommand{\resumeHeaderLink}[2]{\href{#1}{\textcolor{secondary}{#2}}}
+\newcommand{\resumeIcon}[1]{{\faIcon{#1}}}
+
+\newcommand{\resumeEducation}[4]{%
+  \item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\color{titletext}#1} & \resumeMeta{#2} \\
+    {\small\color{secondary}#3} & \resumeMeta{#4}
+  \end{tabular*}
+}
+
+\newcommand{\resumeExperience}[4]{%
+  \item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\color{titletext}#1}\hspace{0.45em}\resumeLink{#3}{#2} & \resumeMeta{#4}
+  \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeIconLink}[3]{%
+  \href{#1}{%
+    \color{linkblue}\resumeIcon{#2}\hspace{0.3em}#3%
+  }%
+}
+
+\newcommand{\resumeCode}[1]{%
+  \resumeIconLink{#1}{github}{程式碼}%
+}
+
+\newcommand{\resumePaper}[1]{%
+  \resumeIconLink{#1}{file}{論文}%
+}
+
+\newcommand{\resumeProject}[2]{%
+  \item
+  \begin{tabular*}{\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{\color{titletext}#1}
+    &
+    {\small #2}
+  \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeSkills}[1]{%
+  \vspace{-1pt}
+  {\small
+    \hspace{0.6em}%
+    \textbf{\color{titletext}技能：}
+    \hspace{0.2em}
+    \color{bodytext}#1
+  }\par
+  \vspace{-1pt}
+}
+
+\newcommand{\resumeAward}[3]{%
+  \item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\color{titletext}#1} & {\small\resumeCode{#3}}\hspace{0.8em}\resumeMeta{#2}
+  \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeHeadingListStart}{%
+  \begin{itemize}[leftmargin=0pt,label={},itemsep=5pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+}
+\newcommand{\resumeHeadingListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=1.5em,label=\textcolor{metared}{\raisebox{0.2ex}{\scriptsize$\bullet$}},itemsep=0.8pt,topsep=3pt,parsep=0pt,partopsep=0pt]
+  \small
+}
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1.3pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge\bfseries\color{black}陳冠廷 (Larry Chen)}\\[4pt]
+  \footnotesize
+  \resumeHeaderLink{tel:+886905108670}{\resumeIcon{phone}\hspace{0.3em}+886 905-108-670}
+  \enspace\textcolor{rulegray}{|}\enspace
+  \resumeHeaderLink{mailto:larrybrown901120@gmail.com}{\resumeIcon{envelope}\hspace{0.3em}larrybrown901120@gmail.com}
+  \enspace\textcolor{rulegray}{|}\enspace
+  \resumeHeaderLink{https://www.linkedin.com/in/kutchen}{\resumeIcon{linkedin}\hspace{0.3em}kutchen}
+  \enspace\textcolor{rulegray}{|}\enspace
+  \resumeHeaderLink{https://github.com/larrychen20011120}{\resumeIcon{github}\hspace{0.3em}larrychen20011120}
+  \enspace\textcolor{rulegray}{|}\enspace
+  \resumeHeaderLink{https://larrychen20011120.github.io/}{\resumeIcon{home}\hspace{0.3em}個人網站}
+\end{center}
+\vspace{-5pt}
+
+\section{學歷}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=3pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \resumeEducation
+    {國立陽明交通大學，\hspace{0.45em}{\mdseries\resumeLink{https://nycu-adsl.cc/}{前瞻資料庫系統實驗室}}}
+    {新竹，臺灣}
+    {資訊科學與工程研究所碩士（指導教授：彭文志教授）}
+    {2024/09 \textendash{} 至今}
+  \resumeItemListStart
+    \resumeItem{研究領域：運動資料分析、大型語言模型、強化學習}
+    \resumeItem{GPA：4.3/4.3；2 次書卷獎；2 篇論文；斐陶斐榮譽學會會員}
+  \resumeItemListEnd
+  \vspace{-3pt}
+
+  \resumeEducation
+    {國立成功大學，\hspace{0.45em}{\mdseries\resumeLink{https://ikmlab.cs.nthu.edu.tw/}{智慧型知識管理實驗室}}}
+    {臺南，臺灣}
+    {資訊工程學系學士（指導教授：高宏宇教授）}
+    {2020/09 \textendash{} 2024/06}
+  \resumeItemListStart
+    \resumeItem{研究領域：自然語言處理、仇恨迷因偵測、事實查核}
+    \resumeItem{GPA：4.21/4.3；1 次書卷獎；3 項課外競賽獎項}
+  \resumeItemListEnd
+\end{itemize}\vspace{-2pt}
+
+\section{經歷}
+\resumeHeadingListStart
+  \resumeExperience
+    {總計畫學生統籌，}
+    {精準運動科學研究計畫（第二期）}
+    {https://sites.google.com/nycu.edu.tw/coachai-version1/home}
+    {2025/05 \textendash{} 2026/09}
+  \resumeItemListStart
+    \resumeItem{統籌 5 個子計畫的跨團隊整合，完成 3 份整合報告，並協調 2 場專案成果展示。}
+    \resumeItem{開發 \textbf{\textcolor{titletext}{BadmintonTwin}}，共同開發 \textbf{\textcolor{titletext}{CoachAI+}} 與 \textbf{\textcolor{titletext}{BadmintonReels}}，將精華影片製作時間由約 1 天縮短至約 5 分鐘；參與 \textbf{\textcolor{titletext}{BadmintonGPT}} 系統設計，將羽球資料與網路搜尋等功能整合為 4 項 MCP 工具。}
+  \resumeItemListEnd
+\resumeHeadingListEnd
+
+\section{專案}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=3pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \resumeProject
+    {BadmintonTwin：基於大型語言模型的虛擬羽球選手}
+    {\resumeCode{https://anonymous.4open.science/r/BadmintonTwin/}}
+  \resumeItemListStart
+    \resumeItem{開發結合混合式 RAG 的多代理 LLM 框架，整合物理狀態檢索與情境記憶，實現具選手風格的可控羽球回合模擬。}
+    \resumeItem{在 ShuttleSet Series 的落點、移動與球種指標上優於 7 種基準方法；專家評估亦確認戰術一致性與真實感。}
+  \resumeItemListEnd
+  \resumeSkills{大型語言模型 · 檢索增強生成 · AI 代理 · 模仿學習}
+
+  \resumeProject
+    {CoachAI+ 羽球環境}
+    {\resumeCode{https://github.com/KuangDW/CoachAI-Plus}}
+  \resumeItemListStart
+    \resumeItem{針對羽球策略最佳化問題，開發適用於混合動作空間的 PDQN、HybridPPO 與 HybridSAC 基準模型。}
+    \resumeItem{將教練知識轉化為可量化目標，設計模擬環境與評估指標。}
+  \resumeItemListEnd
+  \resumeSkills{強化學習 · 混合動作空間 · 模擬器 · PyTorch · 賽事資料分析}
+
+  \resumeProject
+    {醫療對話分析系統}
+    {\resumeCode{https://github.com/larrychen20011120/inquiry_analysis/}}
+  \resumeItemListStart
+    \resumeItem{整合說話者分離、Azure ASR 與醫療 NER，建立醫病對話逐字稿並擷取關鍵臨床詞彙，供醫師檢視。}
+  \resumeItemListEnd
+  \resumeSkills{Python · Flask · SQL · 語者分離 · Azure Speech Services · 命名實體辨識}
+\end{itemize}\vspace{-2pt}
+
+\section{論文發表}
+{\small\color{secondary}\justifying\setlength{\parindent}{0pt}\setlength{\emergencystretch}{1em}
+  \textbf{\textcolor{titletext}{Kuan-Ting Chen}}, Kuang-Da Wang, and Wen-Chih Peng. ``BadmintonTwin: Tactical Memory-Augmented LLM Agents for Instruction-Conditioned Badminton Rally Simulation.'' \textbf{\textcolor{titletext}{EACL 2027 Findings}}。\par\vspace{2.5pt}
+  Tsan-Tsung Yang, I-Wei Chen, \textbf{\textcolor{titletext}{Kuan-Ting Chen}}, Shang-Hsuan Chiang, and Wen-Chih Peng. ``Robust Detection and Source Identification of AI-Generated Images Using CNN and CLIP-Based Models.'' \textbf{\textcolor{titletext}{AAAI Defactify 2025}}。\par\nobreak\vspace{0.5pt}
+  \hfill{\footnotesize[\resumeLink{https://arxiv.org/pdf/2503.10718}{論文}]\hspace{0.5em}[\resumeLink{https://github.com/uuugaga/Defactify_4}{程式碼}]}\par
+}
+\vspace{-2pt}
+
+\section{獎項}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=0pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \resumeAward
+    {大專生研究創作獎}
+    {2024/07}
+    {https://github.com/larrychen20011120/hateful-meme-project}
+  \resumeItemListStart
+    \resumeItem{獲獎比例約 5\%。將多模態輸入與 HurtLex 知識轉換為文字，並以遮罩語言模型（MLM）目標微調 HateBERT。}
+  \resumeItemListEnd
+
+  \resumeAward
+    {AI Cup 2023 事實文字檢索與查核競賽－佳作}
+    {2024/03}
+    {https://github.com/larrychen20011120/aicup_fact_verification}
+  \resumeItemListStart
+    \resumeItem{301 隊中排名第 13；建立多來源檢索與 BERT 三階段查核流程，準確率較官方基準提升 22.7 個百分點。}
+  \resumeItemListEnd
+
+  \resumeAward
+    {梅竹黑客松黑客組（台積電）－第二名}
+    {2022/10}
+    {https://github.com/larrychen20011120/tsmc-hackathon}
+  \resumeItemListStart
+    \resumeItem{於 48 小時內完成原型；以遷移學習與資料增強微調 YOLOv7，並透過 REST API 部署至筆電與 Raspberry Pi。}
+  \resumeItemListEnd
+\end{itemize}\vspace{-3pt}
+
+\section{專業技能}
+\small
+\textbf{\textcolor{titletext}{熟練：}}Python、PyTorch、Agentic AI、自然語言處理、強化學習、機器學習、vLLM
+\par\vspace{0.5pt}
+\textbf{\textcolor{titletext}{熟悉：}}C++、Linux、電腦視覺、平行程式設計、圖神經網路、CI/CD
+\par\vspace{0.5pt}
+\textbf{\textcolor{titletext}{語言：}}中文（母語）、英文（中高級；TOEIC 800）
+
+\end{document}
