@@ -5,20 +5,21 @@
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \IfFontExistsTF{TeX Gyre Termes}{
-  \setmainfont{TeX Gyre Termes}
+  \setmainfont{TeX Gyre Termes}[Scale=1.07]
 }{
-  \setmainfont{Noto Serif}
+  \setmainfont{Noto Serif}[Scale=1.07]
 }
 \IfFileExists{/usr/share/fonts/truetype/arphic/ukai.ttc}{
   % AR PL UKai 的 TTC 中，索引 2 是臺灣繁體中文字形。
   \setCJKmainfont{ukai.ttc}[
     Path=/usr/share/fonts/truetype/arphic/,
     FontIndex=2,
+    Scale=1.08,
     AutoFakeBold=1.5
   ]
 }{
   \IfFontExistsTF{AR PL UKai TW}{
-    \setCJKmainfont{AR PL UKai TW}[AutoFakeBold=1.5]
+    \setCJKmainfont{AR PL UKai TW}[Scale=1.08,AutoFakeBold=1.5]
   }{
     \setCJKmainfont{Noto Serif CJK TC}
   }
@@ -39,10 +40,10 @@
 
 % 配色與英文履歷一致，列印時仍維持清楚對比。
 \definecolor{titletext}{HTML}{000000}
-\definecolor{bodytext}{HTML}{3F4754}
-\definecolor{secondary}{HTML}{596273}
+\definecolor{bodytext}{HTML}{343A45}
+\definecolor{secondary}{HTML}{48515E}
 \definecolor{metared}{HTML}{C92D2D}
-\definecolor{linkblue}{HTML}{1769AA}
+\definecolor{linkblue}{HTML}{0E568C}
 \definecolor{rulegray}{HTML}{CFD4DC}
 \color{bodytext}
 
